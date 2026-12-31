@@ -1,0 +1,152 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-02T19:00:00Z",
+  "title": "Design System: Lithophane Studio",
+  "extensions": {
+    "colorMeta": {
+      "pr-900": { "role": "primary", "displayName": "Prussian 900", "canonical": "oklch(22.0% 0.053 260)", "tonalRamp": ["#0b1a33", "#0e2140", "#122a4f", "#16325c", "#1f4374", "#2e5a8f", "#4a76aa", "#9db3cc"] },
+      "pr-700": { "role": "primary", "displayName": "Prussian Blue", "canonical": "oklch(32.0% 0.082 258)", "tonalRamp": ["#0b1a33", "#0e2140", "#122a4f", "#16325c", "#1f4374", "#2e5a8f", "#4a76aa", "#9db3cc"] },
+      "ramp-mid": { "role": "primary", "displayName": "Faded Exposure", "tonalRamp": ["#16325c", "#2e5a8f", "#9db3cc", "#eef1ee"] },
+      "sens": { "role": "secondary", "displayName": "Iron-Salt Yellow-Green", "canonical": "oklch(84.0% 0.170 114)", "tonalRamp": ["#0f0c00", "#272700", "#414600", "#5e6500", "#808900", "#a4af00", "#c9d63c", "#edfa76"] },
+      "rust": { "role": "tertiary", "displayName": "Rust Warning", "canonical": "oklch(51.0% 0.134 42)", "tonalRamp": ["#300000", "#520000", "#751a00", "#993d10", "#c16139", "#ea865e", "#ffac83", "#ffd0a6"] },
+      "paper": { "role": "neutral", "displayName": "Rag Paper", "canonical": "oklch(95.5% 0.005 145)", "tonalRamp": ["#0a0c0a", "#222522", "#3e403e", "#5c5e5c", "#7e817e", "#a3a5a3", "#c8cbc8", "#ecefec"] },
+      "rule": { "role": "neutral", "displayName": "Pale Iron Rule", "canonical": "oklch(84.2% 0.014 233)", "tonalRamp": ["#060c10", "#1e252a", "#394146", "#565f64", "#798287", "#9da6ac", "#c2ccd2", "#e6f0f6"] },
+      "ink": { "role": "neutral", "displayName": "Iron Ink", "canonical": "oklch(22.0% 0.053 260)" },
+      "ink-2": { "role": "neutral", "displayName": "Blue Ink 2", "canonical": "oklch(42.4% 0.061 253)", "tonalRamp": ["#000a24", "#0c2541", "#28415f", "#45607f", "#6783a4", "#8aa7cb", "#afcef2", "#d3f2ff"] },
+      "ink-3": { "role": "neutral", "displayName": "Blue Ink 3", "canonical": "oklch(49.7% 0.059 255)", "tonalRamp": ["#000a23", "#0f2440", "#2a415f", "#475f7f", "#6982a4", "#8da7ca", "#b2cdf1", "#d5f1ff"] },
+      "on-blue": { "role": "neutral", "displayName": "On-Blue", "canonical": "oklch(93.7% 0.015 251)", "tonalRamp": ["#070c11", "#1f252b", "#3a4048", "#585e66", "#7a8189", "#9ea5ae", "#c4cbd4", "#e7eff8"] },
+      "rule-blue": { "role": "neutral", "displayName": "Blue Rule", "canonical": "oklch(40.6% 0.092 258)", "tonalRamp": ["#000430", "#02224f", "#1f3f6f", "#3c5e91", "#5e81b7", "#81a6de", "#a6cdff", "#c9f1ff"] },
+      "view-mid": { "role": "neutral", "displayName": "Viewport Depth", "tonalRamp": ["#040a14", "#081629", "#0c1a30", "#102644", "#1d3f6b"] }
+    },
+    "typographyMeta": {
+      "brand": { "displayName": "Brand", "purpose": "The 15px wordmark in the top bar only." },
+      "title": { "displayName": "Title", "purpose": "Generator names in the rail." },
+      "body": { "displayName": "Body", "purpose": "Base text, tabs, the Export label." },
+      "section-head": { "displayName": "Section head", "purpose": "Prussian 600 heads of settings sections." },
+      "label": { "displayName": "Label", "purpose": "Field labels, values, part names; tabular." },
+      "hint": { "displayName": "Hint", "purpose": "Hints, units, sizes, rail headings, ramp captions; tabular." }
+    },
+    "shadows": [
+      { "name": "control-lift", "value": "0 1px 2px rgba(11,26,51,.12)", "purpose": "Pressed segment; .25-.3 alpha on slider thumb and switch knob." },
+      { "name": "export-lift", "value": "0 1px 0 rgba(255,255,255,.35) inset, 0 2px 6px rgba(8,22,41,.25)", "purpose": "The Export button only." },
+      { "name": "toast", "value": "0 8px 24px rgba(4,10,20,.45)", "purpose": "Paper toast over the dark viewport." },
+      { "name": "selection-ring", "value": "0 0 0 2px var(--paper), 0 0 0 4px var(--pr-700)", "purpose": "Selected photo slot; pr-500 for a drop target." },
+      { "name": "glass-bar", "value": "background: rgba(8,22,41,.55); backdrop-filter: blur(6px)", "purpose": "Viewport control groups over the model." }
+    ],
+    "motion": [
+      { "name": "ease-out", "value": "cubic-bezier(.23,1,.32,1)", "purpose": "Press scale (120ms), switch knob (200ms), toast, develop." },
+      { "name": "state", "value": "150ms", "purpose": "Colour and border transitions on hover/focus." },
+      { "name": "develop", "value": "900ms ease-out; from brightness(1.9) saturate(0) blur(2px) opacity .4 to none", "purpose": "A newly added photo develops from paper to blue." },
+      { "name": "reduced-motion", "value": "all animation and transition durations .01ms", "purpose": "prefers-reduced-motion." }
+    ],
+    "breakpoints": [
+      { "name": "compact", "value": "1100px" },
+      { "name": "stacked", "value": "820px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Export Button",
+      "kind": "button",
+      "refersTo": "button-export",
+      "description": "The one filled, yellow-green action; bottom-right of the viewport and full width in the Export tab.",
+      "html": "<button class=\"ds-btn-go\"><svg viewBox=\"0 0 24 24\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 4v11M7.5 10.5 12 15l4.5-4.5M5 19.5h14\"/></svg>Export 3MF</button>",
+      "css": ".ds-btn-go{display:inline-flex;align-items:center;gap:8px;height:34px;padding:0 16px;border:0;border-radius:7px;background:var(--sens,#c9d63c);color:var(--sens-ink,#1f2405);font:650 13px 'Segoe UI Variable Text','Segoe UI',system-ui,sans-serif;cursor:pointer;box-shadow:0 1px 0 rgba(255,255,255,.35) inset,0 2px 6px rgba(8,22,41,.25);transition:background-color .15s,transform .12s cubic-bezier(.23,1,.32,1)}.ds-btn-go:hover{background:var(--sens-hi,#d8e352)}.ds-btn-go:active{transform:scale(.97)}.ds-btn-go:focus-visible{outline:2px solid var(--sens,#c9d63c);outline-offset:2px}"
+    },
+    {
+      "name": "Top Bar Button",
+      "kind": "button",
+      "refersTo": "button-top",
+      "description": "Outlined icon-and-label button on the Prussian top bar.",
+      "html": "<div style=\"background:#0b1a33;padding:10px\"><button class=\"ds-tbtn\"><svg viewBox=\"0 0 24 24\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3.5 6.5a1.5 1.5 0 0 1 1.5-1.5h4.2l2 2.2H19a1.5 1.5 0 0 1 1.5 1.5V17.5A1.5 1.5 0 0 1 19 19H5a1.5 1.5 0 0 1-1.5-1.5z\"/></svg>Open</button></div>",
+      "css": ".ds-tbtn{display:inline-flex;align-items:center;gap:7px;height:30px;padding:0 11px;background:none;border:1px solid var(--rule-blue,#28497a);border-radius:6px;color:var(--on-blue,#e3ebf4);font:12.5px 'Segoe UI Variable Text','Segoe UI',system-ui,sans-serif;cursor:pointer;transition:background-color .15s,border-color .15s,transform .12s cubic-bezier(.23,1,.32,1)}.ds-tbtn:hover{background:var(--pr-800,#122a4f);border-color:var(--pr-500,#2e5a8f)}.ds-tbtn:active{transform:scale(.97)}.ds-tbtn:focus-visible{outline:2px solid var(--sens,#c9d63c);outline-offset:2px}"
+    },
+    {
+      "name": "Generator Item",
+      "kind": "nav",
+      "refersTo": "generator-item",
+      "description": "Rail row for a generator; the current one fills yellow-green.",
+      "html": "<div class=\"ds-rail\"><button class=\"ds-gen\" aria-current=\"true\"><svg viewBox=\"0 0 24 24\" width=\"22\" height=\"22\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><ellipse cx=\"12\" cy=\"5.5\" rx=\"7\" ry=\"2.5\"/><path d=\"M5 5.5v12.5c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5V5.5\"/></svg><span>Curved lamp<small>Cylinder, arc or cone</small></span></button><button class=\"ds-gen\"><svg viewBox=\"0 0 24 24\" width=\"22\" height=\"22\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 2.8 20.5 7.2v9.6L12 21.2 3.5 16.8V7.2z\"/><path d=\"M3.5 7.2 12 11.6l8.5-4.4M12 11.6v9.6\"/></svg><span>Light box<small>Four or five lit sides</small></span></button></div>",
+      "css": ".ds-rail{background:var(--pr-700,#16325c);padding:10px;width:232px}.ds-gen{display:flex;align-items:center;gap:10px;width:100%;padding:8px 10px;border:0;border-radius:7px;background:none;text-align:left;font:13.5px/1.45 'Segoe UI Variable Text','Segoe UI',system-ui,sans-serif;color:var(--on-blue,#e3ebf4);cursor:pointer;transition:background-color .15s,transform .12s cubic-bezier(.23,1,.32,1)}.ds-gen+.ds-gen{margin-top:2px}.ds-gen small{display:block;font-size:11.5px;color:var(--on-blue-3,#8ea6c4);margin-top:1px}.ds-gen:hover{background:var(--pr-600,#1f4374)}.ds-gen:active{transform:scale(.98)}.ds-gen[aria-current=true]{background:var(--sens,#c9d63c);color:var(--sens-ink,#1f2405)}.ds-gen[aria-current=true] small{color:#4a5310}.ds-gen:focus-visible{outline:2px solid var(--sens,#c9d63c);outline-offset:2px}"
+    },
+    {
+      "name": "Number Field",
+      "kind": "input",
+      "refersTo": "number-field",
+      "description": "Labelled tabular number with unit, above its slider.",
+      "html": "<div class=\"ds-f\"><div class=\"ds-fl\"><label>Minimum thickness</label><span class=\"ds-nb\"><input value=\"0.80\"><span class=\"ds-u\">mm</span></span></div><input type=\"range\" class=\"ds-range\" style=\"--p:40%\"></div>",
+      "css": ".ds-f{background:var(--paper,#eef1ee);padding:14px 16px;width:312px;font:13px/1.45 'Segoe UI Variable Text','Segoe UI',system-ui,sans-serif}.ds-fl{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}.ds-fl label{color:var(--ink-2,#36506f);font-size:12.5px}.ds-nb{display:flex;align-items:center;background:var(--field,#fbfcfb);border:1px solid var(--rule,#c3cdd3);border-radius:5px;height:26px;transition:border-color .15s}.ds-nb:focus-within{border-color:var(--pr-500,#2e5a8f)}.ds-nb input{width:58px;border:0;background:transparent;text-align:right;padding:0 2px 0 6px;font-size:12.5px;font-family:inherit;font-variant-numeric:tabular-nums;outline:none;color:var(--ink,#0b1a33)}.ds-u{padding:0 7px 0 2px;color:var(--ink-3,#4c6484);font-size:11.5px}.ds-range{-webkit-appearance:none;appearance:none;width:100%;height:16px;background:transparent}.ds-range::-webkit-slider-runnable-track{height:3px;border-radius:2px;background:linear-gradient(90deg,#16325c 0 var(--p),#c9d4dd var(--p) 100%)}.ds-range::-webkit-slider-thumb{-webkit-appearance:none;width:13px;height:13px;margin-top:-5px;border-radius:50%;background:#fbfcfb;border:2px solid #16325c;box-shadow:0 1px 2px rgba(11,26,51,.25)}.ds-range:focus-visible{outline:2px solid #16325c;outline-offset:2px}"
+    },
+    {
+      "name": "Segmented Control",
+      "kind": "chip",
+      "refersTo": "segmented",
+      "description": "Paper-well choice control in the settings column.",
+      "html": "<div class=\"ds-seg\"><button aria-pressed=\"true\">3MF · all parts in one file</button><button aria-pressed=\"false\">STL</button></div>",
+      "css": ".ds-seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;width:312px;background:var(--paper-2,#e4e9e7);border:1px solid var(--rule,#c3cdd3);border-radius:6px;padding:2px;gap:2px}.ds-seg button{height:24px;border:0;border-radius:4px;background:none;font:12px 'Segoe UI Variable Text','Segoe UI',system-ui,sans-serif;color:var(--ink-2,#36506f);cursor:pointer;transition:background-color .15s,color .15s}.ds-seg button:hover{color:var(--ink,#0b1a33)}.ds-seg button[aria-pressed=true]{background:var(--field,#fbfcfb);color:var(--ink,#0b1a33);font-weight:600;box-shadow:0 1px 2px rgba(11,26,51,.12)}.ds-seg button:focus-visible{outline:2px solid #16325c;outline-offset:2px}"
+    },
+    {
+      "name": "Viewport Toggle Group",
+      "kind": "chip",
+      "refersTo": "viewport-segmented",
+      "description": "Glass control group over the 3D viewport (Model / Backlit, format).",
+      "html": "<div style=\"background:#102644;padding:12px\"><div class=\"ds-vseg\"><button aria-pressed=\"true\">Model</button><button aria-pressed=\"false\">Backlit</button></div></div>",
+      "css": ".ds-vseg{display:inline-flex;border:1px solid var(--rule-blue,#28497a);border-radius:7px;padding:2px;gap:2px;background:rgba(8,22,41,.55);backdrop-filter:blur(6px)}.ds-vseg button{height:26px;padding:0 11px;border:0;border-radius:5px;background:none;color:var(--on-blue-2,#9fb6d1);font:12.5px 'Segoe UI Variable Text','Segoe UI',system-ui,sans-serif;cursor:pointer;transition:background-color .15s,color .15s}.ds-vseg button:hover{color:var(--on-blue,#e3ebf4)}.ds-vseg button[aria-pressed=true]{background:var(--pr-600,#1f4374);color:#fff}.ds-vseg button:focus-visible{outline:2px solid var(--sens,#c9d63c);outline-offset:2px}"
+    },
+    {
+      "name": "Tabs",
+      "kind": "nav",
+      "refersTo": "tab",
+      "description": "Settings column tabs with a Prussian underline.",
+      "html": "<div class=\"ds-tabs\"><button class=\"ds-tab\" aria-selected=\"true\">Photos</button><button class=\"ds-tab\">Shape</button><button class=\"ds-tab\">Lid &amp; base</button><button class=\"ds-tab\">Export</button></div>",
+      "css": ".ds-tabs{display:flex;gap:2px;padding:8px 12px 0;width:344px;background:var(--paper,#eef1ee);border-bottom:1px solid var(--rule,#c3cdd3)}.ds-tab{position:relative;padding:8px 10px 9px;border:0;background:none;font:13px 'Segoe UI Variable Text','Segoe UI',system-ui,sans-serif;color:var(--ink-3,#4c6484);cursor:pointer;transition:color .15s}.ds-tab:hover{color:var(--ink,#0b1a33)}.ds-tab[aria-selected=true]{color:var(--ink,#0b1a33);font-weight:600}.ds-tab[aria-selected=true]::after{content:'';position:absolute;left:8px;right:8px;bottom:-1px;height:2px;background:var(--pr-700,#16325c);border-radius:2px}.ds-tab:focus-visible{outline:2px solid #16325c;outline-offset:2px;border-radius:4px}"
+    },
+    {
+      "name": "Thickness Ramp",
+      "kind": "custom",
+      "refersTo": "ramp-mid",
+      "description": "The single thickness ramp, drawn identically in thumbnails, crop editor and this bar.",
+      "html": "<div class=\"ds-ramp\"><div class=\"ds-ramp-bar\"></div><div class=\"ds-ramp-l\"><span>0.80 mm thin</span><span>2.80 mm thick</span></div></div>",
+      "css": ".ds-ramp{width:312px;padding:12px;background:var(--paper,#eef1ee);font:11px 'Segoe UI Variable Text','Segoe UI',system-ui,sans-serif}.ds-ramp-bar{height:12px;border-radius:3px;background:var(--ramp,linear-gradient(90deg,#eef1ee 0%,#9db3cc 35%,#2e5a8f 70%,#16325c 100%));box-shadow:inset 0 0 0 1px var(--rule,#c3cdd3)}.ds-ramp-l{display:flex;justify-content:space-between;margin-top:4px;color:var(--ink-3,#4c6484);font-variant-numeric:tabular-nums}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Cyanotype Sun-Print",
+    "overview": "A lithophane is light passing through varying thickness, and the studio is set like the blueprint process that records the same thing: depth reads as Prussian blue, paper reads as thin. The shell (top bar, generator rail) and the 3D viewport are deep Prussian; the settings column is a rag-paper white sheet laid on top of it, with iron-black ink and blue-tinted secondary text. Every photo the owner drops in is shown not as a photograph but as its exposure: the same four-stop thickness ramp drawn in the thumbnails, the crop editor, the ramp bar and the printed model's own logic.\n\nIt is a dense, desktop-grade working screen, not a page. Three fixed columns, 13px body type, tabular figures on every measurement, one-device-pixel rules. The only warm light in the whole world is the backlit preview, where the lamp glows through the print exactly as it will on the shelf. The one action colour, iron-salt yellow-green, marks only what can be pressed or dragged right now.\n\nThe world refuses the category default of a grey slicer panel with one blue accent: there is no neutral grey anywhere, and the blue is the ground, not the accent.",
+    "keyCharacteristics": [
+      "Two-value palette: Prussian blue and rag paper; secondary tones are tints of the blue, never grey.",
+      "One action colour (yellow-green) on pressables and the crop handles only.",
+      "One thickness ramp, defined once and drawn identically everywhere.",
+      "Device-pixel hairlines as the only structural lines.",
+      "Tabular figures for every number, size and count.",
+      "Hidden parts are struck through, never removed."
+    ],
+    "rules": [
+      { "name": "The Pressable-Only Rule", "body": "Yellow-green (sens) appears only on what can be pressed or dragged now: the Export button, the current generator, the crop handles, and the focus ring on the blue shell. It is never a highlight, a badge, a chart colour or a status.", "section": "colors" },
+      { "name": "The No-Grey Rule", "body": "Every neutral is tinted toward the blue or the paper. Secondary text on paper is ink-2/ink-3; on the shell it is on-blue-2/on-blue-3. A flat grey is a defect.", "section": "colors" },
+      { "name": "The One Ramp Rule", "body": "Thickness is drawn with one four-stop ramp (paper #eef1ee at the thin end, #9db3cc at 35%, #2e5a8f at 70%, pr-700 at the thick end). It is defined once in code (the RAMP constant) and written to the --ramp custom property; thumbnails, the crop editor and the ramp bar all read it. Never redraw it by hand.", "section": "colors" },
+      { "name": "The Warm Light Rule", "body": "The warm glow belongs to the Backlit preview alone, because it is the lamp's light. No warm colour enters the UI chrome.", "section": "colors" },
+      { "name": "The Tabular Rule", "body": "Every number the owner reads (sizes, counts, millimetres, triangle counts, slider values) sets in tabular figures.", "section": "typography" },
+      { "name": "The Flat Ramp Rule", "body": "The ramp spans 10.5px to 15px. Emphasis is weight (600) or colour (pr-700, ink), never a larger size.", "section": "typography" },
+      { "name": "The Hairline Rule", "body": "Structural lines are one device pixel (--hair, set to 1/devicePixelRatio at runtime), in rule on paper and rule-blue on the shell. Never a fixed 1px CSS border where a structural line is meant.", "section": "elevation" }
+    ],
+    "dos": [
+      "Do keep Prussian blue as the ground of the shell and the viewport, and rag paper as the working surface.",
+      "Do put yellow-green (sens) only on what can be pressed or dragged now.",
+      "Do read thickness colour from the single RAMP / --ramp source wherever thickness is shown.",
+      "Do draw structural lines with --hair (one device pixel).",
+      "Do set every measurement in tabular figures.",
+      "Do tint secondary text blue: ink-2/ink-3 on paper, on-blue-2/on-blue-3 on the shell.",
+      "Do strike hidden parts through and keep them in place.",
+      "Do keep the warm backlit glow inside the Backlit preview."
+    ],
+    "donts": [
+      "Don't use flat greys for text, rules or surfaces.",
+      "Don't use yellow-green as a highlight, badge, status or decoration.",
+      "Don't introduce a second thickness gradient or hand-tuned ramp colours.",
+      "Don't add drop shadows to cards or panels; depth belongs to the model.",
+      "Don't add icon fonts or text glyphs as icons; extend the authored 24px set.",
+      "Don't remove a hidden part from the parts list."
+    ]
+  }
+}

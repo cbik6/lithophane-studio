@@ -1,0 +1,19 @@
+# test exports and browser profiles
+test/out/
+
+# photos used for testing
+test/photos/
+
+# local notes and sample files
+reference/
+PRODUCT.md
+
+# design working files
+.impeccable/mocks/
+.impeccable/questions/
+.impeccable/review/
+
+# any stray model exports
+*.3mf
+*.stl
+*.zip

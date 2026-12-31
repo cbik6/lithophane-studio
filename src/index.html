@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lithophane Studio</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 22'%3E%3Crect width='22' height='22' rx='5' fill='%2316325c'/%3E%3Ccircle cx='11' cy='11' r='6' fill='%23eef1ee'/%3E%3Cpath d='M5 11a6 6 0 0 0 12 0z' fill='%239db3cc'/%3E%3C/svg%3E">
+<style>/*@STYLES@*/</style>
+</head>
+<body>
+<div class="app">
+  <header class="top">
+    <div class="brand"><svg viewBox="0 0 22 22" aria-hidden="true"><rect width="22" height="22" rx="5" fill="#16325c" stroke="#28497a"/><circle cx="11" cy="11" r="6" fill="#eef1ee"/><path d="M5 11a6 6 0 0 0 12 0z" fill="#9db3cc"/><path d="M6.2 14.5a6 6 0 0 0 9.6 0z" fill="#2e5a8f"/></svg>Lithophane Studio</div>
+    <div class="proj"><input id="pname" aria-label="Project name" value="Untitled lithophane" spellcheck="false"><span class="saved" id="saved"></span></div>
+    <span class="sp"></span>
+    <button class="tbtn" id="b-new" title="Start a new project">{{doc}}<span>New</span></button>
+    <button class="tbtn" id="b-open" title="Open a project (Ctrl+O)">{{open}}<span>Open</span></button>
+    <button class="tbtn" id="b-save" title="Save the project (Ctrl+S)">{{save}}<span>Save</span></button>
+  </header>
+
+  <nav class="rail" aria-label="Generators and parts">
+    <div class="rail-sec"><div class="rh">Generator</div><div id="gens"></div></div>
+    <div class="rail-sec presets"><div class="rh"><span>Saved settings</span><button class="rh-btn" id="b-psave" title="Save these settings to use on other photos">{{plus}}Save</button></div><div id="presets"></div></div>
+    <div class="rail-sec parts"><div class="rh">Parts</div><div id="parts"></div></div>
+    <div class="rail-foot">Everything stays on this PC.<br>Ctrl+S save · Ctrl+O open · Ctrl+E export</div>
+  </nav>
+
+  <section class="col" aria-label="Settings">
+    <div class="tabs" id="tabs" role="tablist"></div>
+    <div class="scroll"><div id="pane"></div></div>
+  </section>
+
+  <main class="view">
+    <canvas id="gl" aria-label="3D preview. Drag to orbit, right-drag to pan, scroll to zoom, double-click to refit."></canvas>
+    <div class="progress" id="prog"></div>
+    <div class="vbar">
+      <div class="vseg" role="group" aria-label="View mode"><button data-mode="0">{{model}}Model</button><button data-mode="1">{{sun}}Backlit</button></div>
+      <div class="vseg" role="group" aria-label="View options"><button id="b-outline" title="Part outlines" aria-label="Part outlines">{{frame}}</button><button id="b-explode" title="Exploded view" aria-label="Exploded view">{{explode}}</button><button id="b-fit" title="Reset view (or double-click)" aria-label="Reset view">{{home}}</button></div>
+      <span class="sp"></span>
+      <span class="vhint">Drag to orbit · right-drag to pan · scroll to zoom</span>
+    </div>
+    <div class="vfoot">
+      <div class="status">
+        <div class="st"><i class="dot busy" id="dot"></i><span id="st">Starting…</span></div>
+        <div id="dims"></div>
+        <div class="st vwarn" id="vwarn" style="display:none"></div>
+      </div>
+      <span class="sp"></span>
+      <div class="fmt" id="fmt" role="group" aria-label="Export format"><button data-fmt="3mf">3MF</button><button data-fmt="stl">STL</button></div>
+      <button class="btn-go" id="b-export" data-export title="Export (Ctrl+E)">{{down}}<span>Export 3MF</span></button>
+    </div>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <div class="dropcover" id="dropcover">Drop photos to fill empty slots, or a .litho project to open it</div>
+  </main>
+</div>
+<input type="file" id="file" accept="image/*" multiple hidden>
+<input type="file" id="pfile" accept=".litho,.json" hidden>
+<script id="engine">/*@ENGINE@*/</script>
+<script>/*@ICONS@*/</script>
+<script>/*@VIEWER@*/</script>
+<script>/*@APP@*/</script>
+</body>
+</html>
